@@ -1,6 +1,6 @@
 # SPEC — Carrera de Coches
 
-> Estado: **borrador v0.1** · Las decisiones marcadas con ⚠️ están pendientes (ver la sección 6).
+> Estado: **v1.0** · 29/11/2026
 
 ## 1. Objetivo
 
@@ -10,16 +10,16 @@ Aplicación web que muestra una carrera lineal de 3 coches, desde una línea de 
 
 - **Coches**: 3, con nombres fijos: **Verde**, **Azul** y **Rojo**.
 - **Distancia**: la pista mide **100 metros**. Todos los coches salen desde 0 m.
-- **Avance**: la carrera se juega por turnos. En cada turno, cada coche avanza una cantidad aleatoria de metros. ⚠️ *Por decidir: el rango exacto (ver 6.1).*
+- **Avance**: la carrera se juega por turnos. En cada turno, cada coche avanza una cantidad aleatoria de **entre 1 y 5 metros** (ambos incluidos). Así todos los coches avanzan en cada turno.
 - **Llegada**: un coche termina al alcanzar o superar los 100 m. Su posición se queda en 100 m (no se pasa de la meta).
 - **Final**: la carrera sigue hasta que **los 3 coches** han llegado a la meta, para poder mostrar la clasificación completa.
 - **Empates**: si dos o más coches llegan en el mismo turno, comparten la misma posición en la clasificación. Si empatan en el primer puesto, **todos ellos son ganadores**.
-- **Tiempo**: el tiempo de cada coche se calcula a partir del turno en que llega a la meta. ⚠️ *Por decidir: cuánto vale un turno (ver 6.2).*
+- **Tiempo**: cada turno dura **0,3 segundos**. El tiempo de un coche es `turno en que llega × 0,3 s`. Por ejemplo, si llega en el turno 35, su tiempo es 10,5 s. Se muestra con un decimal.
 
 ## 3. Qué ve el usuario en la web
 
 1. Al abrir la página: la pista con los 3 coches en la línea de salida y un botón **Play**.
-2. Al pulsar Play: los coches avanzan turno a turno hasta la meta.
+2. Al pulsar Play: los coches avanzan un turno cada 0,3 s hasta la meta, deslizándose entre posiciones. Duración aproximada de la carrera: entre 10 y 12 segundos.
 3. Al terminar: debajo de la pista aparece la **clasificación** (posición, coche y tiempo).
 
 ## 4. Fuera de alcance
@@ -42,14 +42,8 @@ El proyecto está terminado cuando:
 - [ ] El README explica cómo ejecutar el proyecto y los tests.
 - [ ] Se ha probado a mano en el navegador y no hay errores en la consola.
 
-## 6. Decisiones pendientes
+## 6. Decisiones técnicas
 
-### 6.1 Rango de avance por turno
-"Intervalos aleatorios de 5 metros" se puede entender de varias formas:
-- **A)** Entre 1 y 5 metros por turno (1, 2, 3, 4 o 5).
-- **B)** Entre 0 y 5 metros por turno (un coche puede quedarse parado).
-- **C)** Saltos fijos de 5 en 5: 0, 5, 10 o 15 metros.
-
-### 6.2 Qué significa "tiempo"
-- **A)** Cada turno equivale a 1 segundo simulado (si un coche llega en el turno 25, su tiempo es 25 s).
-- **B)** Otro valor por turno (por ejemplo, 0,5 s).
+- **Java calcula la carrera completa de una vez**, sin pausas, y la devuelve a la web como una lista de turnos en JSON. La lógica no contiene esperas, para que los tests sean instantáneos.
+- **La web reproduce los turnos** uno a uno cada 0,3 s. La pausa es solo de presentación.
+- **El avance aleatorio se inyecta** en la carrera (interfaz `Dado`), para que los tests puedan usar valores controlados.
