@@ -35,12 +35,12 @@ Todo lo que no aparece en este documento. Por ejemplo, para que quede claro:
 
 El proyecto está terminado cuando:
 
-- [ ] Se cumplen todas las reglas de la sección 2.
-- [ ] La web hace todo lo descrito en la sección 3.
-- [ ] La lógica de la carrera tiene tests con JUnit y todos pasan.
-- [ ] El CI de GitHub Actions está en verde en `main`.
-- [ ] El README explica cómo ejecutar el proyecto y los tests.
-- [ ] Se ha probado a mano en el navegador y no hay errores en la consola.
+- [x] Se cumplen todas las reglas de la sección 2.
+- [x] La web hace todo lo descrito en la sección 3.
+- [x] La lógica de la carrera tiene tests con JUnit y todos pasan.
+- [x] El CI de GitHub Actions está en verde en `main`.
+- [x] El README explica cómo ejecutar el proyecto y los tests.
+- [x] Se ha probado a mano en el navegador y no hay errores en la consola.
 
 ## 6. Decisiones técnicas
 
