@@ -13,7 +13,7 @@ Aplicación web que muestra una carrera lineal de 3 coches, desde una línea de 
 - **Avance**: la carrera se juega por turnos. En cada turno, cada coche avanza una cantidad aleatoria de **entre 1 y 5 metros** (ambos incluidos). Así todos los coches avanzan en cada turno.
 - **Llegada**: un coche termina al alcanzar o superar los 100 m. Su posición se queda en 100 m (no se pasa de la meta).
 - **Final**: la carrera sigue hasta que **los 3 coches** han llegado a la meta, para poder mostrar la clasificación completa.
-- **Empates**: si dos o más coches llegan en el mismo turno, comparten la misma posición en la clasificación. Si empatan en el primer puesto, **todos ellos son ganadores**.
+- **Empates**: si dos o más coches llegan en el mismo turno, comparten la misma posición en la clasificación. Si empatan en el primer puesto, **todos ellos son ganadores**. El siguiente puesto salta tantas posiciones como coches empatados (por ejemplo: 1, 1, 3).
 - **Tiempo**: cada turno dura **0,3 segundos**. El tiempo de un coche es `turno en que llega × 0,3 s`. Por ejemplo, si llega en el turno 35, su tiempo es 10,5 s. Se muestra con un decimal.
 
 ## 3. Qué ve el usuario en la web
