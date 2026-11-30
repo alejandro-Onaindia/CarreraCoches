@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carrera de Coches</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+    <h1>Carrera de Coches</h1>
+
+    <section class="pista" aria-label="Pista de 100 metros">
+        <div class="carril">
+            <span class="etiqueta">Verde</span>
+            <div class="recorrido">
+                <div class="coche verde" data-nombre="Verde" style="--pos: 0" title="Verde"></div>
+            </div>
+        </div>
+        <div class="carril">
+            <span class="etiqueta">Azul</span>
+            <div class="recorrido">
+                <div class="coche azul" data-nombre="Azul" style="--pos: 0" title="Azul"></div>
+            </div>
+        </div>
+        <div class="carril">
+            <span class="etiqueta">Rojo</span>
+            <div class="recorrido">
+                <div class="coche rojo" data-nombre="Rojo" style="--pos: 0" title="Rojo"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="controles">
+        <button id="play" type="button">Play</button>
+        <span id="estado" aria-live="polite"></span>
+    </div>
+
+    <section id="clasificacion" hidden>
+        <h2>Clasificación</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Posición</th>
+                <th>Coche</th>
+                <th>Tiempo</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
